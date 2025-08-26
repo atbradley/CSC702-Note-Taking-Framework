@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{datetime}
+\usepackage{lipsum}
+
+\title{Individual Note-Taking Framework}
+\author{Jared Soundy}
+\date{\today \;- \currenttime}
+
+\begin{document}
+
+\maketitle
+
+\section{Summary}
+
+Weights \& biases: parameters (learned during training); learning rate, number of layers and neurons, epochs: hyperparameters (specified prior to training) (codebasics, 0:12).
+
+\begin{itemize}
+    \item Grid search: systematically try every configuration by creating a separate model using each
+    \item Random search: Randomly choose sets of hyperparameters
+\end{itemize}
+
+Acquisition functions (Bayesian Optimization, 3:40)
+\begin{itemize}
+    \item Upper confidence test
+    \item Probability of improvement
+    \item Expected improvement
+
+
+\end{itemize}
+
+\section{Attention Grabbers}
+\begin{enumerate}
+    \item "Data prep + HP tuning take up most of the applied ML researcher hours"--90\%. Surprised it's quite that high. (Principled Hyperparameter Optimization and Algorithm Selection, p.5) 
+    \item Bayesian optimization as an improvement on grid search. Efficient way to optimize "expensive black-box functions". (Bayesian Optimization, 7:30)
+    \item "But how does the model performance depend on its hyperparameters?  Short answer: we don’t really understand it" (!) (Principled... p.9)
+    \item "Typical approaches [to hyperparameter tuning] have limited theoretical guarantees and completely black-box!" (Principled... p18)
+    \item "You just have to try a lot of things and see what works." (C1W4L07, 4:40)
+    
+\end{enumerate}
+
+\section{Questions}
+\begin{enumerate}
+    \item Exactly how do we apply bayesian optimization to finding the best combination of hyperparameters? 
+    \item What acquisition functions are best for hyperparameter tuning? How many choices do we have?
+    \item Is there an option other than random guessing to choose the first set of hyperparameter choices for tuning? Is there a way to choose an approximate best location in that space?
+    \item 
+\end{enumerate}
+
+
+
+\end{document}
