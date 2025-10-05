@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{datetime}
+
+\title{Individual Note-Taking Framework}
+\author{Adam Bradley}
+\date{\today \;- \currenttime}
+
+\begin{document}
+
+\maketitle
+
+\section{Summary}
+
+Assigning numbers to words to allow words to work with neural networks. (statquest)
+
+\begin{itemize}
+    \item Training NNs to predict words from preceding words.
+    \begin{itemize}
+        \item results in words used in similar contexts having similar weights.
+    \end{itemize}
+    \item word2vec
+    \begin{itemize}
+        \item continuous bag of words: use surrounding words to predict what word is in the middle.
+    \end{itemize}
+    \begin{itemize}
+        \item skip gram: use word in middle to predict surrounding words
+    \end{itemize}
+    \item negative sampling: randomly choose words not to use for predictions. (statquest)
+\end{itemize}
+
+"With time, such word embeddings have emerged as a topic of research in and of them selves, with the realization that they can be used as standalone features in many NLP tasks" (survey, p1).
+
+"The vector space model is important inasmuch as it underpins a large part of work on NLP; it allows for the use of mature mathematical theory  (such as linear algebra and statistics) to support our work. Additionally, vector representations are required for a wide range of machine learning algorithms and methods which are used to help address NLP tasks. " (survey, p2).
+
+Embedding models: prediction-based and count-based.
+
+\begin{itemize}
+    \item Prediction-based
+    \begin{itemize}
+        \item continuous bag-of-words (CBOW)
+        \item skip-gram (SG)
+        \item skip gram with negative sampling (SGNS)
+    \end{itemize}
+    \item Count-based:
+    \begin{itemize}
+        \item 
+    \end{itemize}
+    \begin{itemize}
+        \item GloVe
+    \end{itemize}
+\end{itemize}
+
+\section{Attention Grabbers}
+\begin{enumerate}
+    \item
+\end{enumerate}
+
+\section{Questions}
+\begin{enumerate}
+    \item
+\end{enumerate}
+
+
+
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{datetime}
+
+\title{Individual Note-Taking Framework}
+\author{Adam Bradley}
+\date{\today \;- \currenttime}
+
+\begin{document}
+
+\maketitle
+
+\section{Summary}
+
+\begin{itemize}
+    \item \textbf{Glitch token:} Rarely encountered tokens that "break" language models, making them spew nonsense. (Computerphile)
+    \item Tokenization video:
+    \begin{itemize}
+        \item "Tokenization" used to mean \texttt{str.split()}, now extracts more features. (Tokenization)
+        \item How to tokenize depends entirely on the use you're putting the tokens to.
+        \item scikit-learn's \texttt{CountVectorizer} ignores punctuation by default.
+        \item \texttt{str.split()} leaves punctuation attached to the words, which is a problem in machine learning--increases dimensionality and thus data requirements.
+        \item Capitals/accents needed or not depending on use. Can be removed easily using scikit-learn.
+        \item Character based tokenization requires fewer dimensions, but characters don't contain as much information.
+        \item sub-word-based tokenization: gives "walk" and "walking" some shared representation. powerful but not necessary to build a good model.
+    \end{itemize}
+    \item Stopwords video:
+    \begin{itemize}
+        \item Stopwords: extremely common words that "don't carry a lot of information." Not useful for some NLP tasks.
+    \end{itemize}
+    \item Stemming and Lemmatization video:
+    \begin{itemize}
+        \item Different forms of words (plurals, declined nouns, conjugated verbs) should be perceived as related. Convert them all to the "root" word.
+        \item Stemming just chops off the end of the word and returns something that might not be a word.
+        \begin{itemize}
+            \item Based on simple heuristics.
+        \end{itemize}
+        \item Lemmatization returns the real word root.
+        \begin{itemize}
+            \item Requires a list of rules and base words, because of complications of language:
+            \begin{itemize}
+                \item better -> good
+                \item mice -> mouse
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+    \item Byte Pair Encoding video
+    \begin{itemize}
+        \item algorithm for subword tokenization.
+        \item Learns the subwords to use by studying the training corpus
+        \item replaces individual pairs of tokens with newly-created tokens made by concatenation.
+    \end{itemize}
+
+
+\end{itemize}
+
+\section{Attention Grabbers}
+\begin{enumerate}
+    \item I've seen some really stupid things on Reddit, but I think r/counting raises the bar there.
+    \item Somehow I'd always thought subword tokenization involved data tables, like lemmatization; I didn't realize there were algorithms for that.
+    \item A quick search for "glitch tokens" turned up "petertodd"\\ (https://www.lesswrong.com/posts/jkY6QdCfAXHJk3kea/the-petertodd-phenomenon), which is apparently spelled "N-O-T-H-I-N-G-I-S-F-A-I-R-I-N-T-H-I-S-W-O-R-L-D-O-F-M-A-D-N-E-S-S-!".
+\end{enumerate}
+
+\section{Questions}
+\begin{enumerate}
+    \item I wonder if there's some way to create a glitch token. If you could get enough people to post nonsense on social media, using a specific term every time, would that term break language models trained on those social sites? (I'm thinking here the the Glaze project, which is designed to disrupt image generating models [https://glaze.cs.uchicago.edu/what-is-glaze.html]).
+    \item Is there any way to exploit glitch tokens to do more than just generate strange responses? Is this just a weird thing that LLMs do, or can it be used to manipulate them into providing dangerous information?
+    \item Computerphile suggests that LLM makers can filter out data likely to create glitch tokens and other problems. Will they, or will they just patch over the resulting issues? I've been reading \textit{AI Snake Oil}, by Arvind Narayanan and Sayash Kapoor, and recalled this passage: ``In 2015, a user of Google Photos discovered that the app tagged a photo of him and a friend, who are both Black, as “Gorillas.” In response, Google and Apple simply prevented their photos apps from ever producing that label, even for pictures of actual gorillas. Presumably, fixing the training datasets was not considered an option. Eight years later, you still can’t search for gorillas—or most other primates—on these apps."
+    \item The lemmatizer in the demo benefits from recieving a part of speech parameter. How do you get this if you're doing large-scale processing? If you automate part-of-speech guessing, how accurate is the result?
+    \item What is a typical \textit{k} for the BPE learning algorithm when studying English? How is \textit{k} chosen?
+\end{enumerate}
+
+
+
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{datetime}
+
+\title{Individual Note-Taking Framework}
+\author{Adam Bradley}
+\date{\today \;- \currenttime}
+
+\begin{document}
+
+\maketitle
+
+\section{Summary}
+
+\begin{itemize}
+    \item StatQuest
+    \begin{itemize}
+        \item ChatGPT: Transformer
+        \item Start with word embeddings
+                \item Encoding:
+                \begin{itemize}
+                    \item Positional encoding: take the word embedding
+                    \item positional indicators based on  trigonometric functions. 
+                    \item results in a unique combination of floats.
+                \end{itemize}
+                \item self-attention: calculate similarity between all words in the sentence--helps to determine who or what pronouns are referring to. 
+                \begin{itemize}
+                    \item results in query values for each word
+                    \item softmax function
+                    \item Add together all softmaxed query values to get self-attention scores for each word
+                    \item provides context for each word.
+                \end{itemize}
+                \begin{itemize}
+                    \item Residual Connection values: word, position, and self-attention values added.
+                \end{itemize}
+                \item All of this can be parallelized: encode multiple words at the same time.
+                \item Decoding
+                \begin{itemize}
+                    \item has to keep track of the significant words in the input
+                    \item start with EOS indicator
+                    \begin{itemize}
+                        \item 
+                        \item add self-attention
+                    \end{itemize}
+            \end{itemize}
+        \end{itemize}
+        \begin{itemize}
+            \item Bam.
+        \end{itemize}
+        \item "Attention is all you need"
+        \begin{itemize}
+            \item "Experiments on two machine translation tasks show [transformers] to be superior in quality while being more parallelizable and requiring significantly less time to train."
+        \end{itemize}
+\end{itemize}
+
+\section{Attention Grabbers}
+\begin{enumerate}
+    \item Transformers aren't just better than the previous best solution, they're faster to train and more efficient.
+    \item Multiple trigonometric function results as a way of encoding position is an interesting solution.
+\end{enumerate}
+
+\section{Questions}
+\begin{enumerate}
+    \item With all this information (position and self attention scores) added into the embedding numbers for "Let's go", how do we still know it means "Let's go"?
+    \item 
+\end{enumerate}
+
+
+
+\end{document}

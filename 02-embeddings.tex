@@ -1,0 +1,46 @@
+\documentclass{article}
+%\usepackage{graphicx} % Required for inserting images
+\usepackage{datetime}
+
+\title{Individual Note-Taking Framework}
+\author{Adam Bradley}
+\date{\today \;- \currenttime}
+
+\begin{document}
+
+\maketitle
+
+\section{Summary}
+
+\begin{itemize}
+    \item The word vectors created in the process of training language models contain information about the relationships between words, for example, between singular and plural or between male and female counterparts. (Mikolov \textit{et al.}, 2013, p. 1). They do better at this--as a byproduct of their actual purpose--than other models specifically designed for this purpose (p 4-5)
+    \item  "The model itself has no knowledge of syntax or morphology or semantics. Remarkably, training such a purely lexical model to maximize likelihood will induce word representations with striking syntactic and semantic properties." (p.3)
+    \item Randomly generated analogy questions as a test set to determine the model's ability to recognize similarities. (p.4)
+    \item "...we form the analogy “clothing is to shirt as dish is to bowl,” and ask how valid it is."--only 79 sets of related words. But nearly 40\% accuracy in identifying these. (Mikolov)
+    \item Representing words (in a neural network) as series of characters is wasteful in terms of training and processing time. (computerphile)
+    \item one-hot vector: if you have 10000 words, a vector of 9999 zeroes and one 1.
+    \item Word embeddings: two words are similar if used in similar contexts.
+    \item This vector arithmetic can also be used to find other kinds of analogies (animal sounds, cities...).
+\end{itemize}
+
+\section{Attention Grabbers}
+\begin{enumerate}
+    \item"The model itself has no knowledge of syntax or morphology or semantics." but the vectors generated for each word by the model encode useful data about syntax and morphology. (Mikolov \textit{et al.}, 2013, p. 3)
+    \item Weights fed to the hidden layers of a neural network have to encode something meaningful, thus the need for word embeddings.
+    \item "each word is mapped to 300 numbers"--hadn't realized these word vectors were that large. (computerphile)
+    \item The arithmetic that solves gender and number equivalents also handles other types of analogies, eg: dog:bark::cat:meow (computerphile)
+    \item computerphile uses gensim for experimenting with this kind of relational arithmetic. 
+\end{enumerate}
+
+\section{Questions}
+\begin{enumerate}
+    \item How are word vectors actually determined? How is the number of dimensions in this space determined? What's the ideal dimentionality here?
+    \item Is the vector arithmetic talked about in both of these sources an example of an emergent behavior of this model?
+    \item How do these relationships arise from the training process? The training assigns similar meanings to similar words, but how do these more complex relationships come about?
+    \item Can examples of the model's bias be found by studying the relationships revealed by vector arithmetic?
+    \item Mikolov \textit{et al}. were able to get almost 40\% correct answers to their analogy test questions. How effective are more modern language models at solving this kind of analogy?
+\end{enumerate}
+
+
+
+\end{document}
